@@ -93,9 +93,7 @@ class Block {
     }
     isPointInRibbon(x, y) {
         return isPointInRibbon2(x, y, this.type, this.bounds)
-        
     }
-
 }
 class PhysicsGame {
     // Static constants that were previously global
@@ -470,20 +468,7 @@ class PhysicsGame {
         return layout;
     }
     getRandomBlockType(weights) {
-        let totalWeight = 0;
-        let type;
-        for (type in weights) {
-            totalWeight += weights[type];
-        }
-        const randomValue = Math.random() * totalWeight;
-        let cumulativeWeight = 0;
-        for (type in weights) {
-            cumulativeWeight += weights[type];
-            if (randomValue < cumulativeWeight) {
-                return type;
-            }
-        }
-        return "Empty";
+        return getRandomBlockType2(weights) 
     }
     createDiagonalWall(block, laneIndex, blockIndex) {
         if (block.diagonalWall) {
@@ -1408,6 +1393,8 @@ class PhysicsGame {
 }`)
 
 type blockType = Multiply | Remove | Plus | Diagonal | Chevron
+let myFavoriteBlockType: blockType = Empty
+n
 // todo, is there any way to make this type safe? maybe a few selected colors and then hashtag colors?
 type cssColor = string
 
@@ -1420,6 +1407,7 @@ let getFillStyle = (blockType: blockType): cssColor => {
   | Chevron => "#f1c40f"
   }
 }
+
 
 // todo option 1: return option<string>
 // todo option 2: throw error
@@ -1490,6 +1478,21 @@ assert(blendColors("#000000", "#FF0088", 0.5) == "#7f0044")
 // test("color blending", () => {
 
 // })
+
+let getFavoriteBlockType = (): blockType => {
+  //   The constructor Empty does not belong to type blockType
+  //   This variant expression is expected to have type blockType
+  // Empty
+
+  //   The value empty can't be found
+  // empty
+
+  //   Did you mean `empty` instead of `Empty`?
+  // blockType.Empty
+
+  // The value blockType can't be found
+  blockType.empty
+}
 
 type point = {x: int, y: int}
 type bounds = {min: point, max: point}
@@ -1620,7 +1623,98 @@ let isPointInRibbon2 = (x, y, blockType, bounds) => {
   | Chevron | Diagonal => false
   }
 }
+type blockTypeWeights = {
+  "Empty": float,
+  "Multiply": float,
+  "Remove": float,
+  "Diagonal": float,
+  "Plus": float,
+  "Chevron": float,
+}
 
+// Record<BlockType, number>
+let blockTypeWeights = {
+  "Empty": 5.,
+  "Multiply": 12.,
+  "Remove": 9.,
+  "Diagonal": 12.,
+  "Plus": 10.,
+  "Chevron": 8.,
+}
+
+let getRandomBlockType2 = (weights: blockTypeWeights): blockType => {
+  let weightEmpty = weights["Empty"]
+  let weightMultiply = weights["Multiply"]
+  let weightRemove = weights["Remove"]
+  let weightDiagonal = weights["Diagonal"]
+  let weightPlus = weights["Plus"]
+  let weightChevron = weights["Chevron"]
+
+  let totalWeight: float =
+    weightEmpty +. weightMultiply +. weightRemove +. weightDiagonal +. weightPlus +. weightChevron
+
+  let randomValue = Math.random() *. totalWeight
+
+  switch randomValue {
+  | randomValue if randomValue < weightEmpty => Empty
+  | randomValue if randomValue < weightEmpty +. weightMultiply => Multiply
+  | randomValue if randomValue < weightEmpty +. weightMultiply +. weightRemove => Remove
+  | randomValue if randomValue < weightEmpty +. weightMultiply +. weightRemove +. weightDiagonal =>
+    Diagonal
+  | randomValue
+    if randomValue <
+    weightEmpty +. weightMultiply +. weightRemove +. weightDiagonal +. weightPlus =>
+    Plus
+  | randomValue
+    if randomValue <
+    weightEmpty +.
+    weightMultiply +.
+    weightRemove +.
+    weightDiagonal +.
+    weightPlus +.
+    weightChevron =>
+    Chevron
+  }
+  // "Empty"
+  // }
+  //  let totalWeight = reduce(weights)
+
+  //    let totalWeight = 0
+
+  //  for type2 in weights {
+  //    totalWeight += weights[type];
+  //}
+  //let randomValue = Math.random() * totalWeight;
+  //let cumulativeWeight = 0;
+  //for type2 in weights {
+  //        cumulativeWeight += weights[type2];
+  //        if (randomValue < cumulativeWeight) {
+  //            return type2
+  //        }
+  //    }
+  //   "Empty"
+}
+
+Console.log(getRandomBlockType2(blockTypeWeights))
+
+%%raw(`
+function getRandomBlockType2(weights) {
+        let totalWeight = 0;
+        let type;
+        for (type in weights) {
+            totalWeight += weights[type];
+        }
+        const randomValue = Math.random() * totalWeight;
+        let cumulativeWeight = 0;
+        for (type in weights) {
+            cumulativeWeight += weights[type];
+            if (randomValue < cumulativeWeight) {
+                return type;
+            }
+        }
+        return "Empty";
+}
+`)
 // ---------------------------------------------
 
 @new external physicsGame: unit => unit = "PhysicsGame"

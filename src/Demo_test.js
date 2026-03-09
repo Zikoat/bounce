@@ -82,9 +82,7 @@ class Block {
     }
     isPointInRibbon(x, y) {
         return isPointInRibbon2(x, y, this.type, this.bounds)
-        
     }
-
 }
 class PhysicsGame {
     // Static constants that were previously global
@@ -459,20 +457,7 @@ class PhysicsGame {
         return layout;
     }
     getRandomBlockType(weights) {
-        let totalWeight = 0;
-        let type;
-        for (type in weights) {
-            totalWeight += weights[type];
-        }
-        const randomValue = Math.random() * totalWeight;
-        let cumulativeWeight = 0;
-        for (type in weights) {
-            cumulativeWeight += weights[type];
-            if (randomValue < cumulativeWeight) {
-                return type;
-            }
-        }
-        return "Empty";
+        return getRandomBlockType2(weights) 
     }
     createDiagonalWall(block, laneIndex, blockIndex) {
         if (block.diagonalWall) {
@@ -1422,7 +1407,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1437,
+            1422,
             12
           ],
           Error: new Error()
@@ -1436,7 +1421,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1441,
+            1426,
             12
           ],
           Error: new Error()
@@ -1450,7 +1435,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1445,
+            1430,
             12
           ],
           Error: new Error()
@@ -1464,7 +1449,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1449,
+            1434,
             12
           ],
           Error: new Error()
@@ -1478,7 +1463,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1453,
+            1438,
             12
           ],
           Error: new Error()
@@ -1492,7 +1477,7 @@ function blendColors(color1, color2, factor) {
           RE_EXN_ID: "Assert_failure",
           _1: [
             "Demo_test.res",
-            1457,
+            1442,
             12
           ],
           Error: new Error()
@@ -1509,7 +1494,7 @@ if (blendColors("#FF0088", "#FF0088", 0) !== "#ff0088") {
         RE_EXN_ID: "Assert_failure",
         _1: [
           "Demo_test.res",
-          1482,
+          1467,
           0
         ],
         Error: new Error()
@@ -1521,7 +1506,7 @@ if (blendColors("#000000", "#FF0088", 0) !== "#ff0088") {
         RE_EXN_ID: "Assert_failure",
         _1: [
           "Demo_test.res",
-          1483,
+          1468,
           0
         ],
         Error: new Error()
@@ -1533,7 +1518,7 @@ if (blendColors("#000000", "#FF0088", 1) !== "#000000") {
         RE_EXN_ID: "Assert_failure",
         _1: [
           "Demo_test.res",
-          1484,
+          1469,
           0
         ],
         Error: new Error()
@@ -1545,7 +1530,7 @@ if (blendColors("#000000", "#FF0088", 0.5) !== "#7f0044") {
         RE_EXN_ID: "Assert_failure",
         _1: [
           "Demo_test.res",
-          1485,
+          1470,
           0
         ],
         Error: new Error()
@@ -1579,7 +1564,7 @@ function drawRibbon2(ctx, bounds, blockType, value, hitAnimTimer, counter, setHi
                 RE_EXN_ID: "Assert_failure",
                 _1: [
                   "Demo_test.res",
-                  1564,
+                  1549,
                   8
                 ],
                 Error: new Error()
@@ -1634,6 +1619,24 @@ function isPointInRibbon2(x, y, blockType, bounds) {
       }
   }
 }
+
+function getRandomBlockType2(weights) {
+        let totalWeight = 0;
+        let type;
+        for (type in weights) {
+            totalWeight += weights[type];
+        }
+        const randomValue = Math.random() * totalWeight;
+        let cumulativeWeight = 0;
+        for (type in weights) {
+            cumulativeWeight += weights[type];
+            if (randomValue < cumulativeWeight) {
+                return type;
+            }
+        }
+        return "Empty";
+}
+;
 
 if (typeof window === "object") {
   window.onload = (function () {
